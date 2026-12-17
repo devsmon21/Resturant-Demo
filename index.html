@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holy Restaurant and Cafes</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#home">Holy Cafes</a>
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Freshly prepared every day</p>
+        <h1>እንካን በደህና መጡ!</h1>
+        <p>ከታች ያሉትን አማራጮች በመምረጥ ፍላጎትዎን ያጣጥሙ።</p>
+        <a class="hero-button" href="#menu">View Menu</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80" alt="A welcoming restaurant interior">
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">Our favorites</p>
+        <h2>Popular menu</h2>
+      </div>
+      <div id="categoryFilters" class="category-filters" aria-label="Filter menu by category"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div>
+        <p class="eyebrow">Visit us</p>
+        <h2>Contact & location</h2>
+        <p>123 Sample Street, Addis Ababa</p>
+        <p>Open daily: 8:00 AM - 10:00 PM</p>
+        <p>WhatsApp: +251 972 104 741</p>
+      </div>
+      <div class="location-card" aria-label="Map placeholder">
+        <span>Holy Cafes</span>
+        <p>Addis Ababa</p>
+      </div>
+    </section>
+
+    <aside class="order-panel" aria-labelledby="orderTitle">
+      <h2 id="orderTitle">Your order</h2>
+      <div id="orderItems" class="order-items">
+        <p class="empty-order">No items selected yet.</p>
+      </div>
+      <section id="recommendations" class="recommendations" aria-labelledby="recommendationsTitle" hidden>
+        <h3 id="recommendationsTitle">You might also like</h3>
+        <div id="recommendationItems" class="recommendation-items"></div>
+      </section>
+      <div class="order-total">
+        <span>Total</span>
+        <strong id="orderTotal">0 ETB</strong>
+      </div>
+      <form id="orderForm">
+        <label for="customerName">Customer name</label>
+        <input id="customerName" name="customerName" type="text" required>
+
+        <label for="phoneNumber">Phone number</label>
+        <input id="phoneNumber" name="phoneNumber" type="tel" required>
+
+        <label for="serviceType">Order type</label>
+        <select id="serviceType" name="serviceType">
+          <option value="dine-in">Dine-in</option>
+          <option value="delivery">Delivery / take-away</option>
+        </select>
+
+        <div id="tableFields">
+          <label for="tableCode">Table code</label>
+          <input id="tableCode" name="tableCode" type="text" required>
+        </div>
+
+        <div id="deliveryFields" hidden>
+          <label for="deliveryAddress">Delivery address</label>
+          <textarea id="deliveryAddress" name="deliveryAddress" rows="2"></textarea>
+
+          <label for="deliveryNotes">Delivery instructions <span>(optional)</span></label>
+          <textarea id="deliveryNotes" name="deliveryNotes" rows="2"></textarea>
+        </div>
+
+        <label for="orderNotes">Order notes <span>(optional)</span></label>
+        <textarea id="orderNotes" name="orderNotes" rows="3"></textarea>
+
+        <button class="confirm-button" type="submit">Prepare order message</button>
+        <p id="orderMessage" class="order-message" role="status"></p>
+        <div id="shareOptions" class="share-options" hidden>
+          <a id="whatsappLink" class="share-button whatsapp-button" target="_blank" rel="noopener noreferrer">Send with WhatsApp</a>
+          <a id="telegramLink" class="share-button telegram-button" target="_blank" rel="noopener noreferrer">Send with Telegram</a>
+          <p>Review the message in the app, then tap Send to place your order.</p>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <footer></footer>
+    <p>&copy; 2026 Holy Cafes. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
