@@ -1,32 +1,27 @@
-# Holy Cafes
+# Nahon Restaurant and cafe
 
-A static, mobile-friendly restaurant ordering website. It uses no backend, bot token, server, or paid hosting. The site prepares an order message and opens WhatsApp or Telegram; the customer reviews it and taps Send.
+Static, responsive Amharic restaurant website built with HTML, CSS, and vanilla JavaScript. No build tools, server, or payment service are required.
 
-## Order sharing
+## Test locally
 
-- WhatsApp opens a message to `+251 972 104 741`.
-- Telegram opens a draft addressed to `@peton7`.
-- The website does not send messages automatically or confirm that the restaurant received them.
-- Orders include a browser-generated order ID and date, customer and service details, item quantities/prices, total, and website link.
-- Customers can choose dine-in (table code) or delivery (address and optional instructions).
-- Menu categories and demo recommendations are included; Pepsi is a sample item priced at 65 ETB.
+Open `index.html` in a browser or use VS Code Live Server. Product photos stored in `images/` use local relative paths. Some menu photos still use Unsplash URLs.
 
-The WhatsApp number and Telegram username are configured near the top of `js/script.js`. The order message uses the website's current page URL automatically, so it will use the GitHub Pages address once published without needing a repository-specific path. While testing locally, the link will be your local address and won't be accessible to the restaurant owner.
+## Customize restaurant and developer details
 
-## Add a menu item
+Edit the `RESTAURANT`, `DEVELOPER`, and `SOCIAL_LINKS` objects near the beginning of `js/script.js`.
 
-Add another object inside the `products` array in `js/script.js`. Use a unique `id` and include `name`, `description`, `price` (a number in ETB), and `image`. `category` and `recommendations` are optional; without a category the item appears under “Other,” and without recommendations it has no suggested add-ons.
+- Restaurant address, phone, optional email, WhatsApp, Telegram, and opening hours are configured in `RESTAURANT`. The business email row stays hidden until you provide a public address.
+- Current public phone is `+251 902 153 505`; order/contact messages use WhatsApp `+251 972 104 741`. No restaurant email was provided, so the contact form prepares a WhatsApp message instead.
+- Facebook, TikTok, and Instagram URLs are blank until supplied; Telegram is configured as `@peton7`.
+- Developer name, email, and Telegram are set. Add a profile photo path, public address, profile URL, and developer website URL to `DEVELOPER` when available.
+- The contact form prepares a WhatsApp message; it does not send automatically or use an email backend.
 
-```js
-{
-  id: 8,
-  name: "Iced Coffee",
-  description: "Chilled coffee with milk.",
-  price: 120,
-  image: "https://example.com/iced-coffee.jpg"
-}
-```
+## Add or edit products
 
-## Open the website
+Edit the `products` array in `js/script.js`. Each product needs a unique `id`, `name`, `description`, numeric ETB `price`, and `image` path or URL. `category`, `featured`, and `recommendations` can also be edited. The current array has 11 items (7 foods and 4 drinks); add at least 9 foods and one drink to meet the requested 16 foods and five drinks.
 
-Open `index.html` in a browser. The menu and order summary run in the browser, and menu photos are loaded from Unsplash.
+## Ordering and payment notes
+
+Orders are prepared as WhatsApp or Telegram messages for the customer to review and send. Order IDs are generated in the browser for this static demo, so they are not centrally guaranteed to be unique. Telebirr/CBE is an order preference only; the site never collects payment or marks it complete.
+
+Before sharing, set real restaurant social URLs, developer photo/address/profile/website links, and review all product names, descriptions, prices, and local image paths.
